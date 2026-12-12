@@ -44,8 +44,8 @@ nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,20px);flex-wrap:wrap}
 .logo{font-weight:500;font-size:19px;color:var(--ink);text-decoration:none}
 nav ul{list-style:none;display:flex;gap:2px;margin:0;padding:0;flex-wrap:wrap;align-items:center}
-nav li a{display:inline-flex;align-items:center;min-height:40px;padding:0 11px;border-radius:999px;background:var(--soft);text-decoration:none;color:var(--ink);font-size:15px;font-weight:400}
-nav li a:hover,nav li a:focus-visible{background:color-mix(in srgb,var(--blue) 18%,var(--bg))}
+nav li a{display:inline-flex;align-items:center;min-height:40px;padding:0 11px;border-radius:999px;background:transparent;text-decoration:none;color:var(--ink);font-size:15px;font-weight:400}
+@media(hover:hover) and (pointer:fine){nav li a:hover{text-decoration:underline}}
 nav li a[aria-current="location"]{background:light-dark(#dceaf6,#243e56);color:var(--ink)}
 @media(max-width:440px){nav .wrap{padding-inline:8px}nav ul{gap:2px}nav ul li a{padding-inline:4px}}
 @media(max-width:700px){nav li a{padding:0 8px;font-size:14px}}
@@ -446,7 +446,11 @@ footer .wrap{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;display
     scheduled = false;
     const threshold = nav.offsetHeight + 16;
     const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-    const current = atBottom ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= threshold);
+    let current;
+    for (const section of sections) {
+      if (!atBottom && section.getBoundingClientRect().top > threshold) break;
+      current = section;
+    }
     links.forEach((link, index) => {
       if (sections[index] === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
